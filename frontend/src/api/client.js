@@ -36,7 +36,10 @@ export async function apiRequest(path, options = {}) {
   const timer = setTimeout(() => controller.abort(), requestTimeout);
 
   try {
-    const fetchHeaders = { ...headers };
+    const fetchHeaders = {
+      'ngrok-skip-browser-warning': 'true',
+      ...headers,
+    };
     let payloadBody = body;
 
     if (body && !isFormData) {
